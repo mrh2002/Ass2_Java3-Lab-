@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:id="rootPane"
+            fx:controller="controller.MainController">
+
+    <top>
+        <MenuBar>
+            <Menu text="File">
+                <MenuItem text="Show All Tasks" onAction="#showAllTasks"/>
+                <SeparatorMenuItem/>
+                <MenuItem text="Exit" onAction="#exitApp"/>
+            </Menu>
+            
+            <Menu text="Appearance">
+                <Menu text="Font Family">
+                    <MenuItem text="Arial" onAction="#setFontArial"/>
+                    <MenuItem text="Times New Roman" onAction="#setFontTimes"/>
+                </Menu>
+                <Menu text="Font Size">
+                    <MenuItem text="12" onAction="#setSize12"/>
+                    <MenuItem text="16" onAction="#setSize16"/>
+                    <MenuItem text="20" onAction="#setSize20"/>
+                </Menu>
+                <Menu text="Style">
+                    <MenuItem text="Bold" onAction="#setBold"/>
+                    <MenuItem text="Normal" onAction="#setNormal"/>
+                </Menu>
+            </Menu>
+            
+            <Menu text="Help">
+                <MenuItem text="About" onAction="#showAbout"/>
+            </Menu>
+        </MenuBar>
+    </top>
+
+    <center>
+        <VBox spacing="5">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <Label text="Tasks List" style="-fx-font-size:14px; -fx-font-weight:bold;"/>
+            <ListView fx:id="listView" VBox.vgrow="ALWAYS" />
+        </VBox>
+    </center>
+
+    <right>
+        <VBox spacing="10" style="-fx-background-color: #f5f5f5;">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+
+            <Label text="Add New Task" style="-fx-font-size:16px; -fx-font-weight:bold;"/>
+            
+            <Label text="Title *"/>
+            <TextField fx:id="titleField" promptText="Enter task title"/>
+            
+            <Label text="Status *"/>
+            <ComboBox fx:id="statusBox" promptText="Select status"/>
+            
+            <Label text="Added By *"/>
+            <TextField fx:id="addedByField" promptText="Enter your name"/>
+            
+            <Label text="Date *"/>
+            <DatePicker fx:id="datePicker" promptText="Select date"/>
+            
+            <Button text="Add Task" onAction="#addTask" style="-fx-background-color: #4CAF50; -fx-text-fill: white;"/>
+
+            <Separator/>
+
+            <Label text="Filters and Reports" style="-fx-font-size:14px; -fx-font-weight:bold;"/>
+            
+            <Label text="Tasks by User"/>
+            <TextField fx:id="userField" promptText="Enter username (e.g., Ali)"/>
+            <Button text="Show User Tasks" onAction="#showUserTasks"/>
+            
+            <Button text="Earliest 4 Tasks" onAction="#showFirst4"/>
+            
+            <Button text="Special Tasks (a******)" onAction="#showSpecial"/>
+            
+            <Button text="Count Open/Closed Tasks" onAction="#countStatus"/>
+            
+            <Button text="Most Active User" onAction="#maxUser"/>
+
+            <Separator/>
+
+            <Label text="Count Tasks by User"/>
+            <ComboBox fx:id="userBox" promptText="Select user"/>
+            <Button text="Count User Tasks" onAction="#countUserTasks"/>
+            
+            <Button text="Show All Tasks" onAction="#showAllTasks"/>
+
+        </VBox>
+    </right>
+
+    <bottom>
+        <Label fx:id="totalLabel" text="Total Tasks: 0"
+               style="-fx-padding:10px; -fx-background-color: #e0e0e0; -fx-font-size:12px;"/>
+    </bottom>
+
+</BorderPane>
